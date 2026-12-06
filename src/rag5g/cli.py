@@ -66,9 +66,10 @@ def cmd_search(a) -> None:
 
 
 def cmd_ask(a) -> None:
+    from .evidence import checked_answer
     from .generate import RAG
 
-    ans = RAG(_cfg(a), a.llm).answer(a.question)
+    ans = checked_answer(RAG(_cfg(a), a.llm).answer(a.question))
     print(ans.text)
     print("\nRoute:", ans.retrieval.route.label if ans.retrieval.route else "off")
     print("Sources:")

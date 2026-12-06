@@ -10,6 +10,7 @@ import streamlit as st
 
 from rag5g.config import collection_docs, registry, reference_retrieval, model_path
 from rag5g.generate import RAG
+from rag5g.evidence import checked_answer
 from rag5g.index import EMBEDDERS, emb_dir
 from rag5g.llm import LLMError, QuotaExhausted
 from rag5g.retrieval import CROSS_ENCODERS, RetrievalConfig, get_collection
@@ -52,7 +53,7 @@ COLLECTION_LABELS = {
     "multirel": "Rel-17 and Rel-18 side by side",
 }
 RERANKER_LABELS = {
-    "none": "None (BM25 order)",
+    "none": "None (retrieval order)",
     "llm:claude:sonnet": "Claude Sonnet (listwise)",
     "bge-reranker": "bge-reranker-v2-m3 (local)",
     "bge-reranker-base": "bge-reranker-base (local)",
@@ -110,7 +111,7 @@ with st.sidebar:
     preferred_rr = (pref.get("reranker") or "none") if pref else ("bge-reranker" if local else "none")
     reranker = st.selectbox("Reranker", rerankers, format_func=RERANKER_LABELS.get,
                             index=rerankers.index(preferred_rr) if preferred_rr in rerankers else rerankers.index("none"),
-                            help="The reranker gave the largest quality gain in the evaluation.")  # fmt: skip
+                            help="Reorder the candidate passages before selecting the context.")  # fmt: skip
     routing = st.toggle("Route by specification", value=pref.get("routing", True))
     k = st.slider("Passages given to the model", 3, 15, 8)
     local_id = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -122,7 +123,7 @@ with st.sidebar:
     if st.button("Clear conversation", use_container_width=True):
         st.session_state.history = []
         st.rerun()
-    st.caption("Each answer uses only the retrieved excerpts and cites spec + section. "
+    st.caption("Expand a source to check the cited specification and section. "
                "Questions may be in English or French; answers are in English.")  # fmt: skip
     if local:
         import torch
@@ -168,7 +169,7 @@ def render_turn(turn: dict, idx: int) -> None:
         body = answer_html(turn["answer"], turn["sources"], idx)
         if turn["refused"]:
             st.markdown(f'<div class="refusal">{body}</div>', unsafe_allow_html=True)
-            st.caption("The retrieved excerpts did not contain the answer, so the assistant declined instead of guessing.")
+            st.caption("The system could not verify an answer against the retrieved excerpts.")
         else:
             st.markdown(body, unsafe_allow_html=True)
         if turn["invalid"]:
@@ -198,7 +199,7 @@ def render_turn(turn: dict, idx: int) -> None:
 def run_question(question: str) -> dict:
     turn = {"question": question}
     try:
-        ans = rag_for(cfg, llm).answer(question)
+        ans = checked_answer(rag_for(cfg, llm).answer(question))
     except QuotaExhausted as e:
         return {**turn, "error": f"Claude usage limit reached: {e}. Try again after the reset or choose a local model."}
     except LLMError as e:
@@ -218,6 +219,8 @@ def run_question(question: str) -> dict:
         }
         for h in r.hits
     ]  # fmt: skip
+    if "excerpt_rank" in ans.extra:
+        sources.sort(key=lambda s: s["rank"] != ans.extra["excerpt_rank"])
     return {
         **turn, "answer": ans.text, "refused": ans.refused, "sources": sources, "meta": meta,
         "cited": [tuple(x) for x in ans.citations], "invalid": [f"{s} §{x}" for s, x in ans.invalid_citations],
@@ -231,7 +234,7 @@ if "history" not in st.session_state:
 docs_txt = " ".join(f"<span class='pill'>{d.spec} V{d.version}</span>" for d in collection_docs(collection))
 st.markdown(
     f"<div class='hero'><h1>📡 5G Specification Assistant</h1>"
-    f"<p>Answers grounded in the 3GPP specifications, with a citation for every statement.</p>{docs_txt}</div>",
+    f"<p>Search the 3GPP specifications and check answers against the retrieved clauses.</p>{docs_txt}</div>",
     unsafe_allow_html=True,
 )
 

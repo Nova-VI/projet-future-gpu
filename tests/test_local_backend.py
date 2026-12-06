@@ -27,6 +27,7 @@ def test_cache_identity_separates_generation_settings_and_revisions(monkeypatch,
     folder.mkdir(parents=True)
     provenance = folder / "snapshot-provenance.json"
     provenance.write_text(json.dumps({"revision": "revision-a"}))
+    monkeypatch.setenv("RAG5G_MAX_NEW_TOKENS", "768")
     a = llm.TransformersLocal("test/model")
     monkeypatch.setenv("RAG5G_MAX_NEW_TOKENS", "1024")
     b = llm.TransformersLocal("test/model")

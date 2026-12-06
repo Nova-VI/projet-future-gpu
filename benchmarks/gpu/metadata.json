@@ -1,0 +1,104 @@
+{
+  "started_utc": "2026-12-06T18:11:42.860110+00:00",
+  "source_commit": "7091b61fb89d786ec27cca8125127b7a35e49c12",
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "vram_bytes": 8585216000,
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "packages": {
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.5.0",
+    "numpy": "2.1.2",
+    "bm25s": "0.3.17",
+    "pandas": "2.2.3"
+  },
+  "inference_dtype": "float16",
+  "index_batch_size": 16,
+  "rerank_batch_size": 8,
+  "k_evaluation": 10,
+  "k_generation": 8,
+  "pool": 20,
+  "testset_changed": false,
+  "latency_note": "Per-run mean includes first-query model loading. Historical Claude times use different hardware and are not speedup baselines.",
+  "completed": [
+    [
+      "eval-retrieval",
+      "--grid",
+      "full",
+      "--collection",
+      "core",
+      "--embedder",
+      "bge-base",
+      "--lang",
+      "en"
+    ],
+    [
+      "eval-retrieval",
+      "--grid",
+      "full",
+      "--collection",
+      "core",
+      "--embedder",
+      "e5-base",
+      "--lang",
+      "en"
+    ],
+    [
+      "eval-retrieval",
+      "--grid",
+      "full",
+      "--collection",
+      "core+23502",
+      "--embedder",
+      "bge-base",
+      "--lang",
+      "en"
+    ],
+    [
+      "eval-retrieval",
+      "--grid",
+      "full",
+      "--collection",
+      "core",
+      "--embedder",
+      "bge-m3",
+      "--lang",
+      "en"
+    ],
+    [
+      "eval-retrieval",
+      "--grid",
+      "full",
+      "--collection",
+      "core",
+      "--embedder",
+      "bge-m3",
+      "--lang",
+      "fr"
+    ]
+  ],
+  "finished_utc": "2026-12-06T18:49:34.495938+00:00",
+  "local_generation_policy": "FP16 greedy decoding, 1024 new tokens maximum. Retrieval and generator weights offload between stages on the 8 GB GPU.",
+  "model_snapshots": [
+    {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    },
+    {
+      "model": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  ],
+  "bge_base_cached_revisions": [
+    "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  ],
+  "generation_latency_note": "Local baseline resumed from cache across process restarts. Generation times are descriptive, not a controlled speedup comparison."
+}
