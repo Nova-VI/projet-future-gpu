@@ -1,0 +1,41 @@
+# Corpus registry: every document that can be ingested, and the collections
+# (indexes) built from them. Archive names follow 3GPP's version code:
+# <spec>-<major><minor><editorial> with base-36 digits (i=18, c=12, e=14, h=17, f=15).
+base_url: https://www.3gpp.org/ftp/Specs/archive
+
+documents:
+  ts23501-r18:
+    spec: TS 23.501
+    title: System architecture for the 5G System (5GS); Stage 2
+    release: 18
+    version: 18.12.0
+    archive: 23_series/23.501/23501-ic0.zip
+  ts24501-r18:
+    spec: TS 24.501
+    title: Non-Access-Stratum (NAS) protocol for 5G System (5GS); Stage 3
+    release: 18
+    version: 18.14.0
+    archive: 24_series/24.501/24501-ie0.zip
+  ts23502-r18:
+    spec: TS 23.502
+    title: Procedures for the 5G System (5GS); Stage 2
+    release: 18
+    version: 18.14.0
+    archive: 23_series/23.502/23502-ie0.zip
+  ts23501-r17:
+    spec: TS 23.501
+    title: System architecture for the 5G System (5GS); Stage 2
+    release: 17
+    version: 17.15.0
+    archive: 23_series/23.501/23501-hf0.zip
+  ts24501-r17:
+    spec: TS 24.501
+    title: Non-Access-Stratum (NAS) protocol for 5G System (5GS); Stage 3
+    release: 17
+    version: 17.18.1
+    archive: 24_series/24.501/24501-hi1.zip
+
+collections:
+  core: [ts23501-r18, ts24501-r18]                     # mandatory corpus
+  core+23502: [ts23501-r18, ts24501-r18, ts23502-r18]  # bonus: procedures spec
+  multirel: [ts23501-r18, ts24501-r18, ts23501-r17, ts24501-r17]  # bonus: Rel-17 vs Rel-18

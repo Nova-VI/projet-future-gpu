@@ -1,0 +1,475 @@
+# Evaluation test set for the 5G RAG chatbot (TS 23.501 V18.12.0, TS 24.501 V18.14.0;
+# gold_23502 refers to TS 23.502 V18.14.0). Gold sections and reference facts were
+# checked against the parsed chunk text in data/processed/*.jsonl.
+
+# ---------------------------------------------------------------- simple TS 23.501
+- id: S23-01
+  type: simple
+  specs: [TS 23.501]
+  question: "What are the main functions of the AMF in the 5G core network?"
+  question_fr: "Quelles sont les principales fonctions de l'AMF dans le cœur de réseau 5G ?"
+  gold:
+    - ["TS 23.501 §6.2.1"]
+  gold_23502: []
+  reference: >-
+    The AMF includes termination of the RAN CP interface (N2), termination of NAS (N1) with NAS ciphering and
+    integrity protection, registration management, connection management, reachability management, mobility
+    management, lawful intercept, transport of SM messages between UE and SMF, access authentication and
+    authorization, transport of SMS messages between UE and SMSF, and the Security Anchor Functionality (SEAF)
+    [TS 23.501 §6.2.1].
+
+- id: S23-02
+  type: simple
+  specs: [TS 23.501]
+  question: "Which network functions are connected by the N4 and N11 reference points?"
+  question_fr: "Quelles fonctions réseau sont reliées par les points de référence N4 et N11 ?"
+  gold:
+    - ["TS 23.501 §4.2.7"]
+  gold_23502: []
+  reference: >-
+    N4 is the reference point between the SMF and the UPF, and N11 is the reference point between the AMF and the
+    SMF [TS 23.501 §4.2.7].
+
+- id: S23-03
+  type: simple
+  specs: [TS 23.501]
+  question: "What is an S-NSSAI made of?"
+  question_fr: "De quoi est composé un S-NSSAI ?"
+  gold:
+    - ["TS 23.501 §5.15.2.1"]
+  gold_23502: []
+  reference: >-
+    An S-NSSAI identifies a Network Slice and is comprised of a Slice/Service type (SST), referring to the expected
+    Network Slice behaviour in terms of features and services, and an optional Slice Differentiator (SD) that
+    complements the SST to differentiate amongst multiple Network Slices of the same Slice/Service type
+    [TS 23.501 §5.15.2.1].
+
+- id: S23-04
+  type: simple
+  specs: [TS 23.501]
+  question: "What functionalities does the NWDAF support?"
+  question_fr: "Quelles fonctionnalités la NWDAF prend-elle en charge ?"
+  gold:
+    - ["TS 23.501 §6.2.18"]
+  gold_23502: []
+  reference: >-
+    The Network Data Analytics Function supports data collection from NFs, AFs and OAM, retrieval of information
+    from data repositories, NWDAF service registration and metadata exposure, analytics information provisioning
+    to NFs and AFs, analytics collection from MDAF, ML model training and provisioning (NWDAF containing AnLF or
+    MTLF), ML model storage in ADRF, roaming exchange of data and analytics between PLMNs, and Federated Learning
+    among multiple NWDAFs [TS 23.501 §6.2.18].
+
+- id: S23-05
+  type: simple
+  specs: [TS 23.501]
+  question: "How does SSC mode 3 work and which PDU session types does it apply to?"
+  question_fr: "Comment fonctionne le mode SSC 3 et à quels types de session PDU s'applique-t-il ?"
+  gold:
+    - ["TS 23.501 §5.6.9.2.3"]
+  gold_23502: []
+  reference: >-
+    For SSC mode 3 the network allows the establishment of UE connectivity via a new PDU Session Anchor to the same
+    data network before connectivity between the UE and the previous PDU Session Anchor is released (make before
+    break). In this Release, SSC mode 3 only applies to IP PDU Session type and to any access type
+    [TS 23.501 §5.6.9.2.3].
+
+- id: S23-06
+  type: simple
+  specs: [TS 23.501]
+  question: "What are the QoS characteristics of standardized 5QI 1?"
+  question_fr: "Quelles sont les caractéristiques QoS du 5QI standardisé 1 ?"
+  gold:
+    - ["TS 23.501 §5.7.4"]
+  gold_23502: []
+  reference: >-
+    5QI 1 is a GBR resource type with default priority level 20, packet delay budget 100 ms, packet error rate
+    10^-2 and default averaging window 2000 ms; example service: Conversational Voice [TS 23.501 §5.7.4].
+
+- id: S23-07
+  type: simple
+  specs: [TS 23.501]
+  question: "Which PDU session types are defined in 5GS?"
+  question_fr: "Quels types de session PDU sont définis dans le 5GS ?"
+  gold:
+    - ["TS 23.501 §5.6.1"]
+  gold_23502: []
+  reference: >-
+    A PDU Session supports a single PDU Session type requested by the UE at establishment; the defined types are
+    IPv4, IPv6, IPv4v6, Ethernet and Unstructured [TS 23.501 §5.6.1].
+
+- id: S23-08
+  type: simple
+  specs: [TS 23.501]
+  question: "What is the role of the NRF?"
+  question_fr: "Quel est le rôle du NRF ?"
+  gold:
+    - ["TS 23.501 §6.2.6.1"]
+  gold_23502: []
+  reference: >-
+    The Network Repository Function supports service discovery (receives NF Discovery Requests from NF instances or
+    SCP and returns the discovered NF instances), maintains the NF profiles of available NF instances and their
+    supported services and SCP profiles, notifies subscribers about newly registered/updated/deregistered NF and SCP
+    instances, and maintains the health status of NFs and SCP; NRFs can be deployed at PLMN, shared-slice or
+    slice-specific level [TS 23.501 §6.2.6.1].
+
+- id: S23-09
+  type: simple
+  specs: [TS 23.501]
+  question: "What must a UE in RM-REGISTERED state do when it enters a tracking area that is not in its TAI list?"
+  question_fr: "Que doit faire un UE à l'état RM-REGISTERED lorsqu'il entre dans une zone de suivi qui n'est pas dans sa liste de TAI ?"
+  gold:
+    - ["TS 23.501 §5.3.2.2.3"]
+  gold_23502: []
+  reference: >-
+    In RM-REGISTERED, the UE shall perform a Mobility Registration Update procedure if the current TAI of the serving
+    cell is not in the list of TAIs received from the network, in order to maintain the registration and enable the
+    AMF to page the UE; it also performs Periodic Registration Update when the periodic update timer expires
+    [TS 23.501 §5.3.2.2.3].
+
+- id: S23-10
+  type: simple
+  specs: [TS 23.501]
+  question: "What is an UL CL (Uplink Classifier) and who decides to insert it in a PDU session?"
+  question_fr: "Qu'est-ce qu'un UL CL (classificateur de liaison montante) et qui décide de l'insérer dans une session PDU ?"
+  gold:
+    - ["TS 23.501 §5.6.4.2"]
+  gold_23502: []
+  reference: >-
+    For PDU Sessions of type IPv4, IPv6, IPv4v6 or Ethernet, the SMF may insert an UL CL in the data path; the UL CL
+    is a UPF functionality that diverts (locally) traffic matching traffic filters provided by the SMF. Insertion and
+    removal are decided and controlled by the SMF using generic N4 and UPF capabilities, and the UE is unaware of the
+    traffic diversion [TS 23.501 §5.6.4.2].
+
+# ---------------------------------------------------------------- simple TS 24.501
+- id: S24-01
+  type: simple
+  specs: [TS 24.501]
+  question: "What does cause #9 mean in 5GMM?"
+  question_fr: "Que signifie la cause n°9 en 5GMM ?"
+  gold:
+    - ["TS 24.501 §A.1", "TS 24.501 §9.11.3.2"]
+  gold_23502: []
+  reference: >-
+    Cause #9 "UE identity cannot be derived by the network" is sent when the network cannot derive the UE's identity
+    from the 5G-GUTI or 5G-S-TMSI, e.g. because of no matching identity/context in the network or failure to validate
+    the UE's identity due to integrity check failure of the received message [TS 24.501 §A.1].
+
+- id: S24-02
+  type: simple
+  specs: [TS 24.501]
+  question: "What is the default value of timer T3510, and when is it started and stopped?"
+  question_fr: "Quelle est la valeur par défaut du temporisateur T3510, et quand est-il démarré et arrêté ?"
+  gold:
+    - ["TS 24.501 §10.2"]
+  gold_23502: []
+  reference: >-
+    T3510 is 15 s (85 s in WB-N1/CE mode, 27 s for access via a satellite NG-RAN cell), runs in state
+    5GMM-REGISTERED-INITIATED, is started on transmission of the REGISTRATION REQUEST message and stopped when a
+    REGISTRATION ACCEPT or REGISTRATION REJECT message is received; on expiry the UE starts T3511 or T3502
+    [TS 24.501 §10.2].
+
+- id: S24-03
+  type: simple
+  specs: [TS 24.501]
+  question: "What is timer T3580 used for and what is its value?"
+  question_fr: "À quoi sert le temporisateur T3580 et quelle est sa valeur ?"
+  gold:
+    - ["TS 24.501 §10.3"]
+  gold_23502: []
+  reference: >-
+    T3580 is 16 s (24 s in WB-N1/CE mode, 21 s via a satellite NG-RAN cell), runs in state PDU SESSION ACTIVE PENDING,
+    is started on transmission of the PDU SESSION ESTABLISHMENT REQUEST and stopped when a PDU SESSION ESTABLISHMENT
+    ACCEPT or REJECT is received; on expiry the UE retransmits the PDU SESSION ESTABLISHMENT REQUEST
+    [TS 24.501 §10.3].
+
+- id: S24-04
+  type: simple
+  specs: [TS 24.501]
+  question: "What does 5GSM cause #27 indicate?"
+  question_fr: "Qu'indique la cause 5GSM n°27 ?"
+  gold:
+    - ["TS 24.501 §B.1"]
+  gold_23502: []
+  reference: >-
+    5GSM cause #27 "Missing or unknown DNN" is used by the network to indicate that the requested service was
+    rejected by the external DN because the DNN was not included although required or because the DNN could not be
+    resolved [TS 24.501 §B.1].
+
+- id: S24-05
+  type: simple
+  specs: [TS 24.501]
+  question: "When does a UE enter the 5GMM-REGISTERED-INITIATED state?"
+  question_fr: "Quand un UE entre-t-il dans l'état 5GMM-REGISTERED-INITIATED ?"
+  gold:
+    - ["TS 24.501 §5.1.3.2.1.2.3"]
+  gold_23502: []
+  reference: >-
+    A UE enters 5GMM-REGISTERED-INITIATED after it has started the initial registration procedure or the registration
+    procedure for mobility and periodic registration update and is waiting for a response from the network
+    [TS 24.501 §5.1.3.2.1.2.3].
+
+- id: S24-06
+  type: simple
+  specs: [TS 24.501]
+  question: "How does the AMF start the NAS security mode control procedure?"
+  question_fr: "Comment l'AMF déclenche-t-elle la procédure de contrôle du mode de sécurité NAS ?"
+  gold:
+    - ["TS 24.501 §5.4.2.2"]
+  gold_23502: []
+  reference: >-
+    The AMF initiates the NAS security mode control procedure by sending a SECURITY MODE COMMAND message to the UE and
+    starting timer T3560; the message is sent unciphered but integrity protected with the 5G NAS integrity key based
+    on KAMF or mapped K'AMF [TS 24.501 §5.4.2.2].
+
+- id: S24-07
+  type: simple
+  specs: [TS 24.501]
+  question: "What values can the 5GS registration type information element take?"
+  question_fr: "Quelles valeurs l'élément d'information « 5GS registration type » peut-il prendre ?"
+  gold:
+    - ["TS 24.501 §9.11.3.7"]
+  gold_23502: []
+  reference: >-
+    The 5GS registration type IE (type 1, 1 octet) indicates initial registration, mobility registration updating,
+    periodic registration updating, emergency registration, SNPN onboarding registration, disaster roaming mobility
+    registration updating or disaster roaming initial registration; other values are interpreted as "initial
+    registration" by the network. Bit 4 is the follow-on request (FOR) bit [TS 24.501 §9.11.3.7].
+
+- id: S24-08
+  type: simple
+  specs: [TS 24.501]
+  question: "Who sends the PDU SESSION ESTABLISHMENT REQUEST message and which information elements are mandatory in it?"
+  question_fr: "Qui envoie le message PDU SESSION ESTABLISHMENT REQUEST et quels éléments d'information y sont obligatoires ?"
+  gold:
+    - ["TS 24.501 §8.3.1.1"]
+  gold_23502: []
+  reference: >-
+    The PDU SESSION ESTABLISHMENT REQUEST is sent by the UE to the SMF to initiate establishment of a PDU session
+    (direction UE to network, significance dual). Its mandatory IEs are the Extended protocol discriminator, PDU
+    session ID, PTI, message type and Integrity protection maximum data rate; PDU session type, SSC mode, etc. are
+    optional [TS 24.501 §8.3.1.1].
+
+- id: S24-09
+  type: simple
+  specs: [TS 24.501]
+  question: "What is the purpose of the service request procedure in 5GMM?"
+  question_fr: "Quel est le but de la procédure de demande de service (service request) en 5GMM ?"
+  gold:
+    - ["TS 24.501 §5.6.1.1"]
+  gold_23502: []
+  reference: >-
+    The service request procedure is used to change the 5GMM mode from 5GMM-IDLE to 5GMM-CONNECTED, to request the
+    establishment of user-plane resources for PDU sessions established without user-plane resources, or to initiate
+    transfer of user data via the control plane when using control plane CIoT 5GS optimization
+    [TS 24.501 §5.6.1.1].
+
+- id: S24-10
+  type: simple
+  specs: [TS 24.501]
+  question: "Which values are defined for the PDU session type information element in NAS?"
+  question_fr: "Quelles valeurs sont définies pour l'élément d'information « PDU session type » dans le NAS ?"
+  gold:
+    - ["TS 24.501 §9.11.4.11"]
+  gold_23502: []
+  reference: >-
+    The PDU session type IE is a type 1 IE whose value indicates IPv4, IPv6, IPv4v6, Unstructured or Ethernet (one
+    value reserved); all other values are unused and interpreted as "IPv4v6" [TS 24.501 §9.11.4.11].
+
+# ---------------------------------------------------------------- cross-spec
+- id: X-01
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "Describe the registration procedure and the NAS messages exchanged between the UE and the AMF."
+  question_fr: "Décrivez la procédure d'enregistrement et les messages NAS échangés entre l'UE et l'AMF."
+  gold:
+    - ["TS 23.501 §5.3.2.1"]
+    - ["TS 24.501 §5.5.1.2.2", "TS 24.501 §5.5.1.2.4", "TS 24.501 §5.5.1.2.1"]
+  gold_23502: ["TS 23.502 §4.2.2.2.2"]
+  reference: >-
+    A UE must register to receive services; registration types are initial, mobility and periodic registration
+    update, and initial registration involves authentication and access authorization, after which the serving AMF
+    is registered in the UDM [TS 23.501 §5.3.2.1]. The UE initiates initial registration by sending a REGISTRATION
+    REQUEST (5GS registration type "initial registration") to the AMF and starting T3510 [TS 24.501 §5.5.1.2.2]; if
+    accepted the AMF sends REGISTRATION ACCEPT, and the UE returns REGISTRATION COMPLETE if a 5G-GUTI was included
+    [TS 24.501 §5.5.1.2.4].
+
+- id: X-02
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "How is a PDU session established, what does the SMF do, and which 5GSM messages are used?"
+  question_fr: "Comment une session PDU est-elle établie, quel est le rôle du SMF et quels messages 5GSM sont utilisés ?"
+  gold:
+    - ["TS 23.501 §6.2.2", "TS 23.501 §5.6.1"]
+    - ["TS 24.501 §6.4.1.2", "TS 24.501 §6.4.1.3", "TS 24.501 §6.4.1.1"]
+  gold_23502: ["TS 23.502 §4.3.2.2.1"]
+  reference: >-
+    The SMF performs session management (establishment, modification, release, tunnel maintenance between UPF and
+    AN), UE IP address allocation and selection/control of the UP function [TS 23.501 §6.2.2]. The UE creates a PDU
+    SESSION ESTABLISHMENT REQUEST, sends it via the NAS transport procedure (UL NAS TRANSPORT) and starts T3580
+    [TS 24.501 §6.4.1.2]; if accepted, the SMF creates a PDU SESSION ESTABLISHMENT ACCEPT and the UE stops T3580
+    and considers the PDU session established [TS 24.501 §6.4.1.3].
+
+- id: X-03
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "What are the Requested NSSAI and the Allowed NSSAI, and in which NAS messages are they carried during registration?"
+  question_fr: "Que sont le Requested NSSAI et l'Allowed NSSAI, et dans quels messages NAS sont-ils transportés lors de l'enregistrement ?"
+  gold:
+    - ["TS 23.501 §5.15.5.2.1"]
+    - ["TS 24.501 §8.2.6.5", "TS 24.501 §8.2.7.5", "TS 24.501 §9.11.3.37"]
+  gold_23502: ["TS 23.502 §4.2.2.2.2"]
+  reference: >-
+    When registering, a UE with a Configured and/or Allowed NSSAI provides a Requested NSSAI containing the S-NSSAIs
+    of the slices it wishes to register to (Default Configured NSSAI, Configured NSSAI or Allowed NSSAI, or subsets)
+    [TS 23.501 §5.15.5.2.1]. In NAS, the Requested NSSAI IE is included in REGISTRATION REQUEST for initial and
+    mobility registration [TS 24.501 §8.2.6.5], and the Allowed NSSAI IE is included in REGISTRATION ACCEPT when
+    S-NSSAIs of the requested NSSAI are allowed by the AMF [TS 24.501 §8.2.7.5]; both use the NSSAI IE, a type 4 IE
+    identifying a collection of S-NSSAIs [TS 24.501 §9.11.3.37].
+
+- id: X-04
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "What is MICO mode and how do the UE and network agree on using it?"
+  question_fr: "Qu'est-ce que le mode MICO et comment l'UE et le réseau conviennent-ils de son utilisation ?"
+  gold:
+    - ["TS 23.501 §5.4.1.3"]
+    - ["TS 24.501 §5.3.6", "TS 24.501 §8.2.7.13"]
+  gold_23502: ["TS 23.502 §4.2.2.2.2"]
+  reference: >-
+    A UE may indicate preference for MICO mode during Initial or Mobility Registration; the AMF decides whether MICO
+    is allowed and indicates it during registration, and while the UE is CM-IDLE the AMF considers it unreachable and
+    rejects downlink data delivery [TS 23.501 §5.4.1.3]. In NAS, the UE requests MICO mode in the registration
+    procedure (not over non-3GPP access), and the network accepts by providing a MICO indication IE when accepting
+    the registration; the UE may use MICO mode only if the MICO indication was provided in the last registration
+    procedure [TS 24.501 §5.3.6].
+
+- id: X-05
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "How can the network update a UE's Configured or Allowed NSSAI after registration, and which NAS messages are used?"
+  question_fr: "Comment le réseau peut-il mettre à jour le Configured NSSAI ou l'Allowed NSSAI d'un UE après l'enregistrement, et quels messages NAS sont utilisés ?"
+  gold:
+    - ["TS 23.501 §5.15.4.2"]
+    - ["TS 24.501 §5.4.4.2", "TS 24.501 §5.4.4.3", "TS 24.501 §5.4.4.1"]
+  gold_23502: ["TS 23.502 §4.2.4.2"]
+  reference: >-
+    At any time the AMF may provide the UE with a new Configured NSSAI for the Serving PLMN (determined by the AMF or
+    NSSF) using the UE Configuration Update procedure [TS 23.501 §5.15.4.2]. The AMF sends a CONFIGURATION UPDATE
+    COMMAND (which can include allowed NSSAI, configured NSSAI, rejected NSSAI, etc.) and, if acknowledgement is
+    requested, starts T3555 [TS 24.501 §5.4.4.2]; the UE then replies with CONFIGURATION UPDATE COMPLETE
+    [TS 24.501 §5.4.4.3].
+
+- id: X-06
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "How does a UE deregister from the 5G network, and what NAS messages and timer are involved?"
+  question_fr: "Comment un UE se désenregistre-t-il du réseau 5G, et quels messages NAS et quel temporisateur sont impliqués ?"
+  gold:
+    - ["TS 23.501 §5.3.2.2.3"]
+    - ["TS 24.501 §5.5.2.2.1", "TS 24.501 §5.5.2.2.2"]
+  gold_23502: ["TS 23.502 §4.2.2.3.2"]
+  reference: >-
+    In RM-REGISTERED, the UE performs the Deregistration procedure and enters RM-DEREGISTERED when it no longer needs
+    to be registered; it may deregister at any time [TS 23.501 §5.3.2.2.3]. The UE sends a DEREGISTRATION REQUEST
+    whose De-registration type IE indicates whether it is due to "switch off"; if not switch off, T3521 is started
+    [TS 24.501 §5.5.2.2.1]. The AMF answers with DEREGISTRATION ACCEPT (unless switch off) and the UE stops T3521
+    [TS 24.501 §5.5.2.2.2].
+
+- id: X-07
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "When does a UE in CM-IDLE perform a service request, and how does the NAS service request procedure work?"
+  question_fr: "Quand un UE en CM-IDLE effectue-t-il une demande de service, et comment fonctionne la procédure NAS de service request ?"
+  gold:
+    - ["TS 23.501 §5.3.3.2.2"]
+    - ["TS 24.501 §5.6.1.2.1", "TS 24.501 §5.6.1.4.1", "TS 24.501 §5.6.1.1"]
+  gold_23502: ["TS 23.502 §4.2.3.2"]
+  reference: >-
+    A UE in CM-IDLE has no NAS signalling connection with the AMF over N1; when also RM-REGISTERED it performs a
+    Service Request to respond to paging (unless in MICO mode) or when it has uplink signalling or user data to send
+    [TS 23.501 §5.3.3.2.2]. The UE sends a SERVICE REQUEST to the AMF, starts T3517 and enters
+    5GMM-SERVICE-REQUEST-INITIATED [TS 24.501 §5.6.1.2.1]; on receiving SERVICE ACCEPT it stops T3517
+    [TS 24.501 §5.6.1.4.1].
+
+- id: X-08
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "Which network function terminates NAS security, and how is NAS security activated between the UE and the network?"
+  question_fr: "Quelle fonction réseau termine la sécurité NAS, et comment la sécurité NAS est-elle activée entre l'UE et le réseau ?"
+  gold:
+    - ["TS 23.501 §6.2.1"]
+    - ["TS 24.501 §5.4.2.2", "TS 24.501 §5.4.2.1", "TS 24.501 §5.4.2.3"]
+  gold_23502: ["TS 23.502 §4.2.2.2.2"]
+  reference: >-
+    The AMF terminates NAS (N1) including NAS ciphering and integrity protection and provides the Security Anchor
+    Functionality (SEAF) [TS 23.501 §6.2.1]. The security mode control procedure takes a 5G NAS security context
+    into use between the UE and the AMF [TS 24.501 §5.4.2.1]: the AMF sends an integrity-protected SECURITY MODE
+    COMMAND and starts T3560 [TS 24.501 §5.4.2.2], and the UE, if it accepts, answers with SECURITY MODE COMPLETE
+    [TS 24.501 §5.4.2.3].
+
+- id: X-09
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "Who selects the SSC mode of a PDU session, and how is it signalled in the 5GSM messages?"
+  question_fr: "Qui sélectionne le mode SSC d'une session PDU, et comment est-il signalé dans les messages 5GSM ?"
+  gold:
+    - ["TS 23.501 §5.6.9.3"]
+    - ["TS 24.501 §6.4.1.2", "TS 24.501 §6.4.1.3"]
+  gold_23502: ["TS 23.502 §4.3.2.2.1"]
+  reference: >-
+    SSC mode selection is done by the SMF based on the allowed SSC modes (including the default SSC mode) in the
+    subscription, the PDU Session type and, if present, the SSC mode requested by the UE; the UE may determine the
+    mode from the SSCMSP in URSP [TS 23.501 §5.6.9.3]. The UE puts the requested mode in the SSC mode IE of the PDU
+    SESSION ESTABLISHMENT REQUEST (or omits it) [TS 24.501 §6.4.1.2], and the SMF sets the selected SSC mode IE in
+    the PDU SESSION ESTABLISHMENT ACCEPT [TS 24.501 §6.4.1.3].
+
+- id: X-10
+  type: cross
+  specs: [TS 23.501, TS 24.501]
+  question: "What is a Forbidden Area in 5GS mobility restrictions, and what does the UE do when its registration is rejected with 5GMM cause #12?"
+  question_fr: "Qu'est-ce qu'une zone interdite (Forbidden Area) dans les restrictions de mobilité 5GS, et que fait l'UE lorsque son enregistrement est rejeté avec la cause 5GMM n°12 ?"
+  gold:
+    - ["TS 23.501 §5.3.4.1.1"]
+    - ["TS 24.501 §5.5.1.2.5", "TS 24.501 §5.3.13"]
+  gold_23502: ["TS 23.502 §4.2.2.2.2"]
+  reference: >-
+    Mobility Restrictions consist of RAT restriction, Forbidden Area, Service Area Restrictions, Core Network type
+    restriction and CAG information; in a Forbidden Area the UE, based on subscription, is not permitted to initiate
+    any communication with the network for this PLMN [TS 23.501 §5.3.4.1.1]. On REGISTRATION REJECT with cause #12
+    "Tracking area not allowed", the UE sets 5U3 ROAMING NOT ALLOWED, deletes the last visited registered TAI and TAI
+    list, stores the current TAI in the list of "5GS forbidden tracking areas for regional provision of service" and
+    enters 5GMM-DEREGISTERED.LIMITED-SERVICE [TS 24.501 §5.5.1.2.5].
+
+# ---------------------------------------------------------------- out of corpus
+- id: O-01
+  type: ooc
+  specs: []
+  question: "What subcarrier spacings are defined for the different NR numerologies?"
+  question_fr: "Quels espacements entre sous-porteuses sont définis pour les différentes numérologies NR ?"
+  gold: []
+  gold_23502: []
+  reference: >-
+    Not in corpus. NR numerologies and subcarrier spacing (Δf = 2^μ · 15 kHz) are specified in TS 38.211 (NR
+    physical channels and modulation).
+
+- id: O-02
+  type: ooc
+  specs: []
+  question: "What is the maximum output power of a power class 3 NR UE?"
+  question_fr: "Quelle est la puissance de sortie maximale d'un UE NR de classe de puissance 3 ?"
+  gold: []
+  gold_23502: []
+  reference: >-
+    Not in corpus. UE power classes and maximum output power (23 dBm for power class 3 in FR1) are specified in
+    TS 38.101-1 (NR UE radio transmission and reception).
+
+- id: O-03
+  type: ooc
+  specs: []
+  question: "How does the NR physical layer choose between LDPC base graph 1 and base graph 2?"
+  question_fr: "Comment la couche physique NR choisit-elle entre le graphe de base LDPC 1 et le graphe de base 2 ?"
+  gold: []
+  gold_23502: []
+  reference: >-
+    Not in corpus. LDPC base graph selection (based on transport block size and code rate) is specified in
+    TS 38.212 (NR multiplexing and channel coding).

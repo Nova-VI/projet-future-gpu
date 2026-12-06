@@ -1,0 +1,32 @@
+[project]
+name = "rag5g"
+version = "0.1.0"
+description = "RAG chatbot over 3GPP 5G specifications (TS 23.501 / TS 24.501, Rel-18)"
+readme = "README.md"
+authors = [
+    { name = "canonical-ghaith", email = "ghaith.gtari@canonical.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bm25s>=0.3.16",
+    "lxml>=6.1.0",
+    "numpy>=2.1.2",
+    "pandas>=2.2.3",
+    "pystemmer>=3.1.0",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.4",
+    "streamlit>=1.67.0",
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+rag5g = "rag5g:main"
+
+[project.optional-dependencies]
+local = [
+    "sentence-transformers>=5",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"

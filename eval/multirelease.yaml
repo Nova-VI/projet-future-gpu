@@ -1,0 +1,83 @@
+# Rel-17 vs Rel-18 comparison set. r17 corpora: TS 23.501 V17.15.0, TS 24.501 V17.18.1;
+# r18 corpora: TS 23.501 V18.12.0, TS 24.501 V18.14.0. Differences found by diffing section sets
+# and clause text of data/processed/{ts23501,ts24501}-{r17,r18}.jsonl; absence in Rel-17 verified by text search.
+
+- id: M-01
+  question: "What is Network Slice Replacement and when is it triggered?"
+  spec: TS 23.501
+  gold_r18: ["TS 23.501 §5.15.19"]
+  gold_r17: []
+  expected_r18: >-
+    Network Slice Replacement temporarily replaces an S-NSSAI with an Alternative S-NSSAI when the S-NSSAI becomes
+    unavailable or congested in the 5GC; it can be triggered by the NSSF (network slice availability notification to
+    the AMF), by the PCF (AM policy notification) or by OAM notification to the AMF [TS 23.501 §5.15.19].
+  expected_r17: not covered in Rel-17 (no Network Slice Replacement / Alternative S-NSSAI in TS 23.501 V17.15.0)
+  difference: Network Slice Replacement (clause 5.15.19) is a new Rel-18 feature with no counterpart in Rel-17.
+
+- id: M-02
+  question: "How does a UE inform the network about an upcoming unavailability period, and what can it do with its 5GMM/5GSM contexts?"
+  spec: TS 24.501
+  gold_r18: ["TS 24.501 §5.3.26"]
+  gold_r17: []
+  expected_r18: >-
+    If UE and network support unavailability period, the UE provides unavailability information (type of
+    unavailability, duration and start if known) during the registration procedure, or type and duration during the
+    de-registration procedure; support is negotiated in the registration procedure, and when the unavailability is
+    not due to discontinuous coverage the UE may store its 5GMM and 5GSM contexts in the USIM or ME non-volatile
+    memory to reuse them afterwards [TS 24.501 §5.3.26].
+  expected_r17: not covered in Rel-17 (no unavailability period support in TS 24.501 V17.18.1)
+  difference: Support for unavailability period (clause 5.3.26 and related IEs such as Unavailability information) was added in Rel-18.
+
+- id: M-03
+  question: "What is a Mobile Base Station Relay (MBSR) and what limitations apply to it?"
+  spec: TS 23.501
+  gold_r18: ["TS 23.501 §5.35A.1"]
+  gold_r17: []
+  expected_r18: >-
+    The MBSR uses the IAB architecture and operates as an IAB node (IAB-UE and gNB-DU) with mobility; it has a single
+    hop to the IAB-donor node and uses NR Uu towards served UEs and the IAB-donor; roaming of the MBSR is supported
+    and CAG can be used to control UE access to the MBSR [TS 23.501 §5.35A.1].
+  expected_r17: not covered in Rel-17 (clause 5.35A on MBSR does not exist in TS 23.501 V17.15.0)
+  difference: Mobile Base Station Relay support (clause 5.35A) is introduced in Rel-18.
+
+- id: M-04
+  question: "What does 5GMM cause #81 mean?"
+  spec: TS 24.501
+  gold_r18: ["TS 24.501 §A.3"]
+  gold_r17: []
+  expected_r18: >-
+    5GMM cause #81 "Selected N3IWF is not compatible with the allowed NSSAI" is sent by the network to indicate that
+    the requested service cannot be provided because the selected N3IWF is not compatible with the allowed NSSAI
+    [TS 24.501 §A.3].
+  expected_r17: >-
+    not covered in Rel-17: Annex A of V17.18.1 has no 5GMM cause #81 (the only #81 is the 5GSM cause "Invalid PTI
+    value", a different cause family).
+  difference: "Rel-18 adds 5GMM causes #81 and #82 (N3IWF/TNGF not compatible with the allowed NSSAI) and #94 to Annex A, absent in Rel-17."
+
+- id: M-05
+  question: "What are the standardised SST values?"
+  spec: TS 23.501
+  gold_r18: ["TS 23.501 §5.15.2.2"]
+  gold_r17: ["TS 23.501 §5.15.2.2"]
+  expected_r18: >-
+    eMBB = 1, URLLC = 2, MIoT = 3, V2X = 4, HMTC = 5 and HDLLC = 6 (High Data rate and Low Latency Communications)
+    [TS 23.501 §5.15.2.2].
+  expected_r17: >-
+    eMBB = 1, URLLC = 2, MIoT = 3, V2X = 4, HMTC = 5 [TS 23.501 §5.15.2.2].
+  difference: Rel-18 adds the standardised SST value 6 (HDLLC) to Table 5.15.2.2-1, which in Rel-17 stops at HMTC (5).
+
+- id: M-06
+  question: "Which functionalities does the NWDAF support?"
+  spec: TS 23.501
+  gold_r18: ["TS 23.501 §6.2.18"]
+  gold_r17: ["TS 23.501 §6.2.18"]
+  expected_r18: >-
+    Data collection from NFs/AFs/OAM, retrieval from data repositories, location data collection from the LCS system,
+    service registration and metadata exposure, analytics provisioning, analytics collection from MDAF, ML model
+    training and provisioning to NWDAF containing AnLF or MTLF, ML model storage in ADRF, bulked data and accuracy
+    information provisioning, roaming exchange of data and analytics between PLMNs, and Federated Learning among
+    multiple NWDAFs [TS 23.501 §6.2.18].
+  expected_r17: >-
+    Data collection from NFs/AFs/OAM, service registration and metadata exposure, analytics provisioning, and ML model
+    training and provisioning to NWDAFs containing the Analytics logical function [TS 23.501 §6.2.18].
+  difference: Rel-18 extends the NWDAF list with data-repository and LCS data retrieval, MDAF analytics collection, ADRF model storage, accuracy information, inter-PLMN roaming exchange and Federated Learning.
